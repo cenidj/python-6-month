@@ -1,5 +1,7 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
 
+from app.db.database import get_db
 from app.schemas.book import BookCreate
 from app.services.book_service import create_book
 
@@ -7,8 +9,8 @@ router = APIRouter()
 
 
 @router.get("/")
-def obtener_libros():
-    return {"books": []}
+def obtener_libros(db: Session = Depends(get_db)):
+    return {"message": "Sesion recibida correctamente"}
 
 
 @router.get("/{book_id}")
