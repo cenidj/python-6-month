@@ -1,9 +1,10 @@
 from decimal import Decimal
 
 from sqlalchemy import ForeignKey, Integer, Numeric, String
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.database import Base
+from app.models.author import Author
 
 
 class Book(Base):
@@ -15,3 +16,4 @@ class Book(Base):
     author_id: Mapped[int | None] = mapped_column(
         ForeignKey("authors.id"), nullable=True
     )
+    author: Mapped[Author | None] = relationship(back_populates="books")
