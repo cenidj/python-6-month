@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
@@ -7,9 +9,11 @@ from app.services.book_service import create_book
 
 router = APIRouter()
 
+db_depends = Annotated[Session, Depends(get_db)]
+
 
 @router.get("/")
-def obtener_libros(db: Session = Depends(get_db)):
+def obtener_libros(db: db_depends):
     return {"message": "Sesion recibida correctamente"}
 
 
