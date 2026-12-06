@@ -24,3 +24,11 @@ def authors_with_books(db: db_injection):
     authors = db.scalars(stmt).all()
 
     return {"authors": authors}
+
+
+@router.get("/authors-books")
+def authors_and_books(db: db_injection):
+    stmt = select(Author).options(selectinload(Author.books))
+    authors = db.scalars(stmt).all()
+
+    return {"authors": authors}
