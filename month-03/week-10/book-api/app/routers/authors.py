@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
@@ -13,23 +13,21 @@ router = APIRouter()
 db_injection = Annotated[Session, Depends(get_db)]
 
 
-@router.get("/")
-def obtener_autores():
-    return {"authors": []}
-
-
-@router.get("/with-books", response_model=list[AuthorResponse])
-def authors_with_books(db: db_injection):
+@router.get("/", response_model=list[AuthorResponse])
+def obtener_autores(db: db_injection):
     stmt = select(Author).options(selectinload(Author.books))
-
     authors = db.scalars(stmt).all()
-
     return authors
 
 
-@router.get("/authors-books", response_model=list[AuthorResponse])
-def authors_and_books(db: db_injection):
-    stmt = select(Author).options(selectinload(Author.books))
-    authors = db.scalars(stmt).all()
+@router.get("/{author_id}", response_model=AuthorResponse)
+def author_by_id(author_id: int, db: db_injection):
+    stmt = (
+        select(Author).where(Author.id == author_id).options(selectinload(Author.books))
+    )
+    author = db.scalar(stmt)
 
-    return authors
+    if not author:
+        raise HTTPException(status_code=404, detail="No author found with given id")
+
+    return author
