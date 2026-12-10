@@ -1,12 +1,17 @@
-from pydantic import BaseModel, Field
+from decimal import Decimal
+
+from pydantic import BaseModel, ConfigDict
 
 
 class BookCreate(BaseModel):
-    title: str = Field(min_length=3)
-    price: float = Field(ge=0)
+    model_config = ConfigDict(from_attributes=True)
+    title: str
+    price: Decimal
 
 
 class BookResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
     title: str
-    price: float
+    price: Decimal
