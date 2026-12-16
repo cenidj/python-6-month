@@ -1,12 +1,13 @@
 from decimal import Decimal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class BookCreate(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-    title: str
-    price: Decimal
+    title: str = Field(min_length=3, max_length=150)
+    price: Decimal = Field(ge=0)
+    published_year: int | None = None
+    author_id: int | None = None
 
 
 class BookResponse(BaseModel):
@@ -15,3 +16,5 @@ class BookResponse(BaseModel):
     id: int
     title: str
     price: Decimal
+    published_year: int | None
+    author_id: int | None
