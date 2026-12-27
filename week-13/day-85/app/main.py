@@ -1,16 +1,15 @@
-import random
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, Header, HTTPException, status
+from pydantic import BaseModel
 
 app = FastAPI(title="Authentication and authorization")
 
 
-class User:
-    def __init__(self, id, name, rol):
-        self.id = id
-        self.name = name
-        self.rol = rol
+class User(BaseModel):
+    id: int
+    name: str
+    rol: str
 
 
 # Example of current users
