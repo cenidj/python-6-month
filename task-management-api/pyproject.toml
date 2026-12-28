@@ -1,0 +1,14 @@
+[project]
+name = "task-management-api"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "alembic>=1.20.1",
+    "fastapi[standard]>=0.169.0",
+    "psycopg[binary]>=3.3.11",
+    "pwdlib[argon2]>=0.4.2",
+    "pydantic-settings>=2.16.4",
+    "sqlalchemy>=2.1.10",
+]
