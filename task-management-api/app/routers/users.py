@@ -6,11 +6,16 @@ from sqlalchemy.orm import Session
 from app.db.database import get_db
 from app.models.user import User
 from app.schemas.user import UserCreate, UserResponse
-from app.services.user_service import create_user
+from app.services.user_service import create_user, get_users
 
 router = APIRouter()
 
 db_dependency = Annotated[Session, Depends(get_db)]
+
+
+@router.get("/users", response_model=list[UserResponse])
+def users(db: db_dependency) -> list[User]:
+    return get_users(db)
 
 
 @router.post(

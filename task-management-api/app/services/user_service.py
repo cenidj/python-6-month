@@ -1,3 +1,5 @@
+from collections.abc import Sequence
+
 from fastapi import HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -54,3 +56,7 @@ def create_user(db: Session, user_data: UserCreate) -> User:
 
     db.refresh(user)
     return user
+
+
+def get_users(db: Session) -> Sequence[User]:
+    return db.scalars(select(User)).all()

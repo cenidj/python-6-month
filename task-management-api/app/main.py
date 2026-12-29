@@ -1,17 +1,11 @@
 from fastapi import FastAPI
 
+from app.routers import users
+
 app = FastAPI(
     title="Task Management API",
     description="REST API for management tasks and users",
     version="1.0.0",
 )
 
-
-@app.get("/")
-def root():
-    return {"message": "Task Management API is running"}
-
-
-@app.get("/health")
-def health_check():
-    return {"status": "healthy"}
+app.include_router(router=users.router, prefix="/auth", tags=["Authentication"])
