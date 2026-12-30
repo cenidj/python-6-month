@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import jwt
@@ -19,9 +19,7 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
 
 def create_access_token(data: dict[str, Any]) -> str:
     data_copy = data.copy()
-    exp = datetime.now(timezone.utc) + timedelta(
-        minutes=settings.access_token_expire_minutes
-    )
+    exp = datetime.now(UTC) + timedelta(minutes=settings.access_token_expire_minutes)
 
     data_copy["exp"] = exp
 
@@ -32,3 +30,17 @@ def create_access_token(data: dict[str, Any]) -> str:
     )
 
     return token
+
+
+def verify_access_token(token: str) -> dict:
+    try:
+        payload = jwt.decode(
+            token,
+            key=settings.secret_key,
+            algorithms=[settings.algorithm],
+        )
+
+        return payload
+
+    except jwt.InvalidTokenError:
+        raise ValueError("Invalid or expired access token") from None
