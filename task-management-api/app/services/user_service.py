@@ -5,7 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.core.security import hash_password
+from app.core.security import hash_password, verify_password
 from app.models.user import User
 from app.schemas.user import UserCreate
 
@@ -60,3 +60,25 @@ def create_user(db: Session, user_data: UserCreate) -> User:
 
 def get_users(db: Session) -> Sequence[User]:
     return db.scalars(select(User)).all()
+
+
+def get_user_by_email(email: str, db: Session) -> User | None:
+    stmt = select(User).where(User.email == email)
+    user = db.scalar(stmt)
+
+    return user
+
+
+def authenticate_user(db: Session, email: str, password: str) -> User | None:
+    user = get_user_by_email(email=email, db=db)
+
+    if user is None:
+        return
+
+    if not verify_password(password, user.hashed_password):
+        return
+
+    if not user.is_active:
+        return
+
+    return user
