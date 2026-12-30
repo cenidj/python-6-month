@@ -1,3 +1,4 @@
+from collections.abc import Sequence
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, status
@@ -14,7 +15,7 @@ db_dependency = Annotated[Session, Depends(get_db)]
 
 
 @router.get("/users", response_model=list[UserResponse])
-def users(db: db_dependency) -> list[User]:
+def users(db: db_dependency) -> Sequence[User]:
     return get_users(db)
 
 
