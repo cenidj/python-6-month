@@ -4,11 +4,12 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
-from app.core.security import create_access_token
+from app.core.security import create_access_token, get_current_user
 from app.db.database import get_db
 from app.models.user import User
 from app.schemas.user import TokenResponse, UserCreate, UserLogin, UserResponse
 from app.services.user_service import authenticate_user, create_user, get_users
+
 
 router = APIRouter()
 
@@ -42,3 +43,11 @@ def login(db: db_dependency, login_credentials: UserLogin) -> TokenResponse:
     token = create_access_token({"sub": str(user.id)})
 
     return TokenResponse(access_token=token, token_type="bearer")
+
+
+@router.get("/me", response_model=UserResponse)
+def current_user(
+    user: Annotated[User, Depends(get_current_user)],
+) -> UserResponse:
+
+    return UserResponse.model_validate(user)
