@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field
 
 
 class TaskCreate(BaseModel):
@@ -11,6 +11,6 @@ class TaskResponse(BaseModel):
     id: int
     title: str
     description: str | None
-    completed: bool
+    completed: bool = Field(validation_alias=AliasChoices("completed", "is_completed"))
 
     model_config = ConfigDict(from_attributes=True)
